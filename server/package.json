@@ -1,0 +1,32 @@
+{
+  "name": "fieldbase-server",
+  "version": "0.1.0",
+  "description": "Express + PostgreSQL API para gestão de trabalho de campo",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "migrate": "node src/migrate.js",
+    "seed": "node src/seed.js",
+    "geocode": "node src/geocode-works.js",
+    "backup": "node src/backup-now.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.12",
+    "archiver": "^7.0.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "google-auth-library": "^9.11.0",
+    "googleapis": "^140.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.1",
+    "pg": "^8.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

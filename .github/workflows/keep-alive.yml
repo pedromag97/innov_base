@@ -1,0 +1,19 @@
+# Anti-adormecer: o plano grátis do Render suspende o serviço após ~15 min
+# sem tráfego (o arranque seguinte demora ~1 min). Este ping de 10 em 10
+# minutos mantém a app acordada para a equipa de terreno.
+name: Keep-alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /api/health
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 https://innov.plusinnovation.fr/api/health)
+          echo "HTTP $code"
+          test "$code" = "200"
