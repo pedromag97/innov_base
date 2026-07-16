@@ -168,7 +168,7 @@ const realApi = {
     const blob = await res.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `innov.${fmt}`;
+    a.download = `trabalhos.${fmt}`;
     document.body.appendChild(a);
     a.click();
     a.remove();

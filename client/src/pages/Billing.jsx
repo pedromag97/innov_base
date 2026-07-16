@@ -228,7 +228,7 @@ export default function Billing() {
           <label className="block">
             <span className="block text-xs font-medium text-slate-500 mb-1">Comentário — trabalho feito no dia *</span>
             <textarea value={avForm.comentario} onChange={(e) => setAvForm((f) => ({ ...f, comentario: e.target.value }))} rows={2}
-              placeholder="Ex.: apoio à equipa em tiragem no PM045, 2 PBO montados"
+              placeholder="Ex.: apoio à equipa na obra X durante o dia"
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </label>
           <div className="flex gap-2">

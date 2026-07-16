@@ -6,6 +6,7 @@
 // Retenção: mantém os 8 backups mais recentes (~2 meses).
 // Restauro: server/src/restore-backup.js <ficheiro.json.gz>
 import { gzipSync } from 'node:zlib';
+import config from '../config.js';
 import { pool } from '../db.js';
 import { driveEnabled, driveUpload, driveListFolder, driveDelete } from './drive.js';
 
@@ -20,7 +21,7 @@ export async function runBackup() {
   const { rows: tabs } = await pool.query(
     `SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename`
   );
-  const dump = { app: 'innov', created_at: new Date().toISOString(), tables: {} };
+  const dump = { app: config.appName, created_at: new Date().toISOString(), tables: {} };
   let totalRows = 0;
   for (const { tablename } of tabs) {
     const { rows } = await pool.query(`SELECT * FROM "${tablename}"`);
@@ -29,7 +30,7 @@ export async function runBackup() {
   }
 
   const buf = gzipSync(Buffer.from(JSON.stringify(dump)));
-  const filename = `innov-backup-${dump.created_at.replace(/[:T]/g, '-').slice(0, 16)}.json.gz`;
+  const filename = `fieldbase-backup-${dump.created_at.replace(/[:T]/g, '-').slice(0, 16)}.json.gz`;
   await driveUpload({ buffer: buf, filename, mimeType: 'application/gzip', idOrdem: FOLDER });
 
   // Retenção: apaga (lixo) os backups além dos KEEP mais recentes.

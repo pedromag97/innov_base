@@ -43,7 +43,7 @@ app.get('/api/health', async (_req, res) => {
       pool.query('SELECT 1'),
       new Promise((_, rej) => setTimeout(() => rej(new Error('timeout a contactar a BD')), 4000)),
     ]);
-    res.json({ ok: true, service: 'innov', db: true, ts: Date.now() });
+    res.json({ ok: true, service: config.appName, db: true, ts: Date.now() });
   } catch (err) {
     notifyError('health/BD', err);
     res.status(503).json({ ok: false, error: 'Base de dados indisponível' });
@@ -93,9 +93,9 @@ if (existsSync(clientDist)) {
     res.setHeader('Cache-Control', noCache);
     res.sendFile(join(clientDist, 'index.html'));
   });
-  console.log('[innov] a servir frontend de', clientDist);
+  console.log(`[${config.appName}] a servir frontend de`, clientDist);
 } else {
-  console.log('[innov] client/dist não existe — modo só-API (usa o Vite dev em :5173)');
+  console.log(`[${config.appName}] client/dist não existe — modo só-API (usa o Vite dev)`);
 }
 
 // Handler de erros central — loga e alerta o Telegram (com throttle).
@@ -140,5 +140,5 @@ setTimeout(backupTick, 30_000);
 setInterval(backupTick, 12 * 3600 * 1000);
 
 app.listen(config.port, () => {
-  console.log(`[innov] a correr em http://localhost:${config.port}`);
+  console.log(`[${config.appName}] a correr em http://localhost:${config.port}`);
 });

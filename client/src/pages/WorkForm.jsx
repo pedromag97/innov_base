@@ -254,7 +254,7 @@ export default function WorkForm() {
                 <span className="block text-xs text-amber-700">
                   {form.visivel_terreno === false
                     ? 'Este trabalho está escondido do mapa e da equipa de terreno. Marca para o voltar a mostrar.'
-                    : 'Se ainda não vale a pena enviar ao terreno (ex.: à espera de GC/CRVT/neve), desmarca para o esconder do mapa e da equipa.'}
+                    : 'Se ainda não vale a pena enviar ao terreno (ex.: à espera de autorização ou material), desmarca para o esconder do mapa e da equipa.'}
                 </span>
               </span>
             </label>

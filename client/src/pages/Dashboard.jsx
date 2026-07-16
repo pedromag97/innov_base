@@ -31,7 +31,6 @@ export default function Dashboard() {
   const [error, setError] = useState('');
   const [exporting, setExporting] = useState('');
   const [nokCount, setNokCount] = useState(0);
-  const [gcCount, setGcCount] = useState(0);
   const [collapsed, setCollapsed] = useState(() => new Set()); // zonas minimizadas (por chave de grupo)
   const toggleGroup = (key) => setCollapsed((prev) => {
     const next = new Set(prev);
@@ -42,7 +41,6 @@ export default function Dashboard() {
   useEffect(() => { api.listTeams().then((d) => setTeams(d.teams)).catch(() => {}); }, []);
   useEffect(() => { api.listDepartments().then((d) => setDepartments(d.departments)).catch(() => {}); }, []);
   useEffect(() => { api.listWorks({ estado: 'NOK' }).then((d) => setNokCount(d.works.length)).catch(() => {}); }, []);
-  useEffect(() => { api.listWorks({ estado: 'PENDENTE', pendente_motivo: 'GC_CRVT_ENVIADO' }).then((d) => setGcCount(d.works.length)).catch(() => {}); }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -171,14 +169,6 @@ export default function Dashboard() {
                 📊
               </button>
             )}
-            <button
-              onClick={() => navigate('/gc-crvt')}
-              className="rounded-lg border border-sky-300 text-sky-700 px-3 py-1.5 text-sm font-medium hover:bg-sky-50 inline-flex items-center gap-1"
-              title="Pendentes com GC - CRVT Enviado"
-            >
-              GC/CRVT
-              {gcCount > 0 && <span className="rounded-full bg-sky-600 text-white text-xs px-1.5 leading-5 min-w-5 text-center">{gcCount}</span>}
-            </button>
             <button
               onClick={() => navigate('/nok')}
               className="rounded-lg border border-red-300 text-red-700 px-3 py-1.5 text-sm font-medium hover:bg-red-50 inline-flex items-center gap-1"

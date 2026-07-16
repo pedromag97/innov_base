@@ -3,7 +3,7 @@
 // ⚠ SUBSTITUI os dados atuais das tabelas presentes no backup (TRUNCATE + INSERT).
 // Usa em caso de desastre, contra a DATABASE_URL do .env. Pede confirmação
 // via env CONFIRM=sim para evitar acidentes:
-//   CONFIRM=sim node src/restore-backup.js innov-backup-2026-07-02.json.gz
+//   CONFIRM=sim node src/restore-backup.js fieldbase-backup-2026-07-02.json.gz
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { pool } from './db.js';

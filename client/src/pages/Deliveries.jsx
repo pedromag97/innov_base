@@ -146,7 +146,7 @@ export default function Deliveries() {
                 Motivo da devolução * <span className="font-normal text-amber-700">(fica registado no trabalho, visível à equipa)</span>
               </label>
               <textarea value={comentario} onChange={(e) => setComentario(e.target.value)} rows={2} autoFocus
-                placeholder="Ex.: falta a foto da etiqueta do PBO"
+                placeholder="Ex.: falta a foto do trabalho concluído"
                 className="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm" />
               <div className="flex gap-2">
                 <button onClick={() => confirmarDevolucao(w.id)} disabled={busy === w.id || !comentario.trim()}

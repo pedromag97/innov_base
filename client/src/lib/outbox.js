@@ -14,7 +14,7 @@
 // servidor devolve o retorno existente em vez de duplicar (ver returns.js).
 import { api } from '../api.js';
 
-const DB_NAME = 'innov-outbox';
+const DB_NAME = 'fieldbase-outbox';
 const STORE = 'returns';
 export const OUTBOX_CHANGED = 'fc-outbox-changed';
 
