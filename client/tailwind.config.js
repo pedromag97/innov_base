@@ -1,12 +1,17 @@
+import { readBrand } from '../shared/brand.js';
+
+// Cores da marca (shared/brand.js): VITE_APP_COLOR*, VITE_APP_INK* no build.
+// O vite.config.js põe as VITE_APP_* do client/.env em process.env antes daqui.
+const brand = readBrand(process.env, ['VITE_APP_']);
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        // Identidade "+ INNOVATION": azul-aço (marca) + cinza-ardósia (fundos).
-        brand: { DEFAULT: '#4e8ca8', dark: '#3d7391', light: '#72aec9' },
-        ink: { DEFAULT: '#3e4c54', dark: '#333f46' },
+        brand: { DEFAULT: brand.color, dark: brand.colorDark, light: brand.colorLight },
+        ink: { DEFAULT: brand.ink, dark: brand.inkDark },
       },
     },
   },

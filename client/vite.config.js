@@ -1,10 +1,25 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { readBrand } from '../shared/brand.js';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // Marca: lê as VITE_APP_* (client/.env ou variáveis do build) e passa-as
+  // também para process.env — o tailwind.config.js lê as cores de lá.
+  const env = loadEnv(mode, process.cwd(), 'VITE_APP_');
+  Object.assign(process.env, env);
+  const brand = readBrand({ ...process.env, ...env }, ['VITE_APP_']);
+
+  return {
   plugins: [
     react(),
+    {
+      // <title> e theme-color do index.html com a marca.
+      name: 'marca-no-html',
+      transformIndexHtml: (html) => html
+        .replace(/<title>[^<]*<\/title>/, `<title>${brand.name.replace(/[<>&]/g, '')}</title>`)
+        .replace(/(<meta name="theme-color" content=")[^"]*(")/, `$1${brand.ink}$2`),
+    },
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: null, // registamos manualmente em main.jsx (update periódico)
@@ -44,12 +59,12 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: 'FieldBase — Gestão de Trabalhos',
-        short_name: 'FieldBase',
-        description: 'Gestão de trabalhos de campo',
+        name: `${brand.name} — ${brand.subtitle}`,
+        short_name: brand.name,
+        description: brand.subtitle,
         lang: 'pt-PT',
-        theme_color: '#3e4c54',
-        background_color: '#3e4c54',
+        theme_color: brand.ink,
+        background_color: brand.ink,
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
@@ -72,4 +87,5 @@ export default defineConfig({
       '/api': { target: 'http://localhost:4000', changeOrigin: true },
     },
   },
+  };
 });

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { BRAND } from '../brand.js';
+import Logo from '../components/Logo.jsx';
+import AmbienteBanner from '../components/AmbienteBanner.jsx';
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -31,14 +33,13 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900 p-4">
+    <div className="min-h-screen flex flex-col bg-slate-900">
+    <AmbienteBanner />
+    <div className="flex-1 flex items-center justify-center p-4">
       <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
         <div className="text-center">
           <div className="mx-auto mb-4 h-16 w-16 rounded-xl bg-ink flex items-center justify-center">
-            <svg viewBox="0 0 64 64" className="h-10 w-10" aria-hidden="true">
-              <path d="M14 8 H54 V22 H28 V32 H14 Z" fill="#72aec9"/>
-              <path d="M54 26 V56 H14 V42 H40 V26 Z" fill="#72aec9"/>
-            </svg>
+            <Logo className="h-10 w-10" />
           </div>
           <h1 className="text-xl font-bold text-slate-800">{BRAND.name}</h1>
           {BRAND.tagline && <p className="text-xs tracking-widest text-brand font-semibold">{BRAND.tagline}</p>}
@@ -72,6 +73,7 @@ export default function Login() {
           Acesso restrito. A tua conta é criada pelo administrador.
         </p>
       </div>
+    </div>
     </div>
   );
 }

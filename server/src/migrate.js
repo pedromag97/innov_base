@@ -4,14 +4,16 @@
 //   npm run migrate
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pool } from './db.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-async function main() {
+// Exportada para os testes automáticos, o modo demo e o staging.
+export async function aplicarMigracoes({ silencioso = false } = {}) {
+  const log = silencioso ? () => {} : console.log;
   // schema.sql é 100% idempotente (CREATE ... IF NOT EXISTS) — pode correr sempre.
-  console.log('[migrate] a aplicar schema.sql...');
+  log('[migrate] a aplicar schema.sql...');
   await pool.query(readFileSync(join(__dirname, 'schema.sql'), 'utf8'));
 
   // Registo das migrações já aplicadas.
@@ -30,16 +32,20 @@ async function main() {
     const files = readdirSync(migDir).filter((f) => f.endsWith('.sql')).sort();
     for (const f of files) {
       if (applied.has(f)) { continue; } // já aplicada — não voltar a correr
-      console.log('[migrate] a aplicar migration', f);
+      log('[migrate] a aplicar migration', f);
       await pool.query(readFileSync(join(migDir, f), 'utf8'));
       await pool.query('INSERT INTO schema_migrations (filename) VALUES ($1) ON CONFLICT DO NOTHING', [f]);
     }
   }
-  console.log('[migrate] concluído ✅');
-  await pool.end();
+  log('[migrate] concluído ✅');
 }
 
-main().catch((err) => {
-  console.error('[migrate] falhou:', err.message);
-  process.exit(1);
-});
+// Corrido diretamente (npm run migrate / Dockerfile): aplica e fecha a ligação.
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  aplicarMigracoes()
+    .then(() => pool.end())
+    .catch((err) => {
+      console.error('[migrate] falhou:', err.message);
+      process.exit(1);
+    });
+}

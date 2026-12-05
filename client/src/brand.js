@@ -1,8 +1,5 @@
-// Marca da aplicação — muda aqui (ou via variáveis VITE_* no build) para
-// rebrandar a plataforma para uma empresa. As cores estão em tailwind.config.js
-// (brand/ink) e o logótipo é o SVG em Layout.jsx / Login.jsx.
-export const BRAND = {
-  name:     import.meta.env.VITE_APP_NAME     || 'FieldBase',
-  tagline:  import.meta.env.VITE_APP_TAGLINE  || '',            // ex.: '+ Inovação'
-  subtitle: import.meta.env.VITE_APP_SUBTITLE || 'Gestão de trabalhos de campo',
-};
+// Marca da aplicação — vem de shared/brand.js (fonte única com o servidor),
+// configurada pelas variáveis VITE_APP_* no build (ver client/.env.example).
+import { readBrand } from '../../shared/brand.js';
+
+export const BRAND = readBrand(import.meta.env, ['VITE_APP_']);

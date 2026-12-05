@@ -6,8 +6,13 @@
   "main": "src/index.js",
   "scripts": {
     "dev": "node --watch src/index.js",
+    "dev:staging": "node --watch src/index.js --env=staging",
+    "demo": "node src/demo.js",
     "start": "node src/index.js",
     "migrate": "node src/migrate.js",
+    "migrate:staging": "node src/migrate.js --env=staging",
+    "staging:preparar": "node src/preparar-staging.js --env=staging",
+    "test": "node --test --test-concurrency=1",
     "seed": "node src/seed.js",
     "geocode": "node src/geocode-works.js",
     "backup": "node src/backup-now.js"
@@ -28,5 +33,9 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1"
   }
 }

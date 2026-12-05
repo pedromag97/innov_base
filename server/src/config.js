@@ -1,10 +1,24 @@
 import dotenv from 'dotenv';
-dotenv.config();
+import { readBrand } from '../../shared/brand.js';
+
+// Que ficheiro de variáveis carregar:
+//   node src/index.js                 -> .env          (o de sempre)
+//   node src/index.js --env=staging   -> .env.staging  (SÓ esse: nada do .env
+//                                        principal se mistura — Drive, Telegram…)
+//   APP_ENV_FILE=teste                -> .env.teste    (testes; o ficheiro pode nem existir)
+const argEnv = process.argv.find((a) => a.startsWith('--env='))?.slice(6);
+const envName = (argEnv || process.env.APP_ENV_FILE || '').trim();
+const envFile = envName ? `.env.${envName}` : '.env';
+dotenv.config({ path: envFile });
+if (envName) console.log(`[config] variáveis de ${envFile}`);
+
+const brand = readBrand(process.env);
 
 const config = {
-  // Marca (nome curto usado em notificações, backups, exports). O nome/tagline
-  // visíveis na app web configuram-se no cliente (client/src/brand.js / VITE_*).
-  appName: process.env.APP_NAME || 'FieldBase',
+  // Marca (shared/brand.js): nome, cores, logótipo. appName = nome curto usado
+  // em notificações, backups e exports.
+  brand,
+  appName: brand.name,
 
   port: parseInt(process.env.PORT || '4000', 10),
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',

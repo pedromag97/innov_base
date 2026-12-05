@@ -62,13 +62,17 @@ Entra com o email/palavra-passe definidos em `SEED_ADMIN_EMAIL` /
 
 ## Rebranding para uma empresa
 
-1. **Nome / subtítulo / tagline** — `client/.env.example` (`VITE_APP_NAME`,
-   `VITE_APP_SUBTITLE`, `VITE_APP_TAGLINE`) e `APP_NAME` no servidor. Ou edita
-   diretamente `client/src/brand.js`.
-2. **Cores** — `client/tailwind.config.js` (`brand` e `ink`).
-3. **Logótipo** — o SVG em `client/src/components/Layout.jsx` e
-   `client/src/pages/Login.jsx`, e os ícones em `client/public/`.
-4. **Estados e motivos** — `shared/states.js` (fonte única).
+Sem mexer no código: tudo por variáveis (fonte única: `shared/brand.js`).
+Lista completa em `client/.env.example`.
+
+1. **Nome / subtítulo / tagline:** `VITE_APP_NAME`, `VITE_APP_SUBTITLE`,
+   `VITE_APP_TAGLINE` no build do cliente. O servidor lê as mesmas variáveis
+   (ou `APP_NAME`…) para notificações e backups.
+2. **Cores:** `VITE_APP_COLOR`, `…_COLOR_DARK`, `…_COLOR_LIGHT`, `VITE_APP_INK`,
+   `…_INK_DARK` (formato `#rrggbb`). Mudam a app, o título e a app instalada (PWA).
+3. **Logótipo:** imagem em `client/public/` + `VITE_APP_LOGO=/logo.png`. Os
+   ícones da app instalada são os PNG em `client/public/`.
+4. **Estados e motivos:** `shared/states.js` (fonte única).
 5. **Dados** — cria países, departamentos/zonas, equipas, tipos de trabalho e
    utilizadores na área de **Admin** da app (ou adapta `server/src/seed.js`).
 
@@ -82,9 +86,21 @@ server/            API Express
   src/seed.js      dados de exemplo
 client/            React + Vite (PWA)
   src/pages/       Dashboard, WorkForm, FieldList/FieldReturn, Billing, Admin…
-  src/brand.js     marca (nome/tagline)
+  src/brand.js     marca (lê shared/brand.js)
 shared/states.js   estados canónicos (cliente + servidor)
+shared/brand.js    marca: nome, cores, logótipo (cliente + servidor)
 ```
+
+## Demo, staging e testes
+
+```bash
+cd server
+npm run demo     # app completa com BD em memória + dados fictícios (nada fica gravado)
+npm test         # testes automáticos (BD em memória, não toca em nenhuma BD real)
+```
+
+Staging (BD de testes persistente) e a proteção contra trabalhar na produção
+por engano: ver [`docs/staging.md`](docs/staging.md).
 
 ## Deploy
 

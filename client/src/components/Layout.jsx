@@ -6,6 +6,8 @@ import { api } from '../api.js';
 import { countReturns, flushOutbox, OUTBOX_CHANGED } from '../lib/outbox.js';
 import OfflineBanner from './OfflineBanner.jsx';
 import { BRAND } from '../brand.js';
+import Logo from './Logo.jsx';
+import AmbienteBanner from './AmbienteBanner.jsx';
 
 export default function Layout() {
   const { user, logout, canManage, isAdmin } = useAuth();
@@ -62,14 +64,12 @@ export default function Layout() {
 
   return (
     <div className="min-h-full flex flex-col bg-slate-50">
+      <AmbienteBanner />
       <OfflineBanner />
       <header className="bg-ink text-white shadow relative z-40">
         <div className="mx-auto max-w-7xl px-3 sm:px-4 h-14 flex items-center justify-between gap-2 min-w-0">
           <Link to="/" className="flex items-center gap-2 font-bold text-lg tracking-tight shrink-0">
-            <svg viewBox="0 0 64 64" className="h-6 w-6" aria-hidden="true">
-              <path d="M14 8 H54 V22 H28 V32 H14 Z" fill="#72aec9"/>
-              <path d="M54 26 V56 H14 V42 H40 V26 Z" fill="#72aec9"/>
-            </svg>
+            <Logo className="h-6 w-6" />
             <span>{BRAND.name}{BRAND.tagline && <span className="hidden md:inline text-brand-light font-normal"> · {BRAND.tagline}</span>}</span>
           </Link>
 
